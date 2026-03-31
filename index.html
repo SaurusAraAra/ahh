@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saurus Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #f4f6fb;
+      --surface: #ffffff;
+      --red:     #e02020;
+      --red2:    #ff4d4d;
+      --blue:    #1a4fd6;
+      --blue2:   #3b6ff0;
+      --ink:     #0d1120;
+      --ink2:    #2e3554;
+      --muted:   #7a82a0;
+      --border:  #e2e6f0;
+      --radius:  13px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 35% at 50% 0%,   rgba(26,79,214,.1)  0%, transparent 60%),
+        radial-gradient(ellipse 50% 30% at 95% 100%,  rgba(224,32,32,.08) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative; z-index: 1;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 48px 18px 64px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    /* ── AVATAR ── */
+    .ava-wrap {
+      position: relative;
+      width: 100px; height: 100px;
+      margin-bottom: 18px;
+      animation: bob 5s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    .ava-wrap::before {
+      content: '';
+      position: absolute; inset: -4px; border-radius: 50%;
+      background: conic-gradient(var(--red), var(--blue), #fff, var(--blue), var(--red));
+      animation: spin 6s linear infinite;
+      z-index: 0;
+    }
+
+    .ava-wrap::after {
+      content: '';
+      position: absolute; inset: -1px; border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .ava-wrap img {
+      position: relative; z-index: 2;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      object-fit: cover; object-position: center top;
+      display: block;
+      border: 2.5px solid #fff;
+      box-shadow: 0 6px 24px rgba(0,0,0,.12);
+    }
+
+    /* ── NAME ── */
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      color: var(--ink);
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: up .5s .1s ease forwards;
+    }
+
+    .tagline {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: up .5s .2s ease forwards;
+    }
+
+    @keyframes up {
+      from { opacity:0; transform: translateY(10px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ── SECTION LABEL ── */
+    .sect {
+      width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: up .4s .3s ease forwards;
+    }
+
+    .sect span {
+      font-size: .63rem; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+
+    .sect::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARDS ── */
+    .group { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+
+    .card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none; color: var(--ink);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+      opacity: 0;
+      animation: up .45s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: .35s; }
+    .card:nth-child(2) { animation-delay: .42s; }
+    .card:nth-child(3) { animation-delay: .49s; }
+    .card:nth-child(4) { animation-delay: .35s; }
+    .card:nth-child(5) { animation-delay: .42s; }
+    .card:nth-child(6) { animation-delay: .49s; }
+    .card:nth-child(7) { animation-delay: .56s; }
+    .card:nth-child(8) { animation-delay: .63s; }
+
+    /* red accent card */
+    .card.red:hover  { border-color: var(--red);  box-shadow: 0 5px 18px rgba(224,32,32,.15); }
+    .card.red:hover  .card-bar { background: linear-gradient(180deg, var(--red), var(--red2)); opacity:1; }
+    .card.red:hover  .card-arr { color: var(--red); }
+
+    /* blue accent card (default) */
+    .card.blue:hover { border-color: var(--blue); box-shadow: 0 5px 18px rgba(26,79,214,.15); }
+    .card.blue:hover .card-bar { background: linear-gradient(180deg, var(--blue), var(--blue2)); opacity:1; }
+    .card.blue:hover .card-arr { color: var(--blue); }
+
+    .card-bar {
+      width: 3px; height: 34px; border-radius: 3px;
+      flex-shrink: 0; opacity: .4;
+      transition: opacity .18s;
+    }
+
+    .card.red  .card-bar { background: linear-gradient(180deg, var(--red),  var(--red2)); }
+    .card.blue .card-bar { background: linear-gradient(180deg, var(--blue), var(--blue2)); }
+
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-label {
+      font-size: .88rem; font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: .71rem; color: var(--muted);
+      font-weight: 400; margin-top: 2px;
+    }
+
+    .card-arr {
+      font-size: 1rem; font-weight: 800;
+      color: var(--muted);
+      opacity: 0; transform: translateX(-5px);
+      transition: opacity .18s, transform .18s, color .18s;
+      flex-shrink: 0;
+    }
+    .card:hover .card-arr { opacity:1; transform: translateX(0); }
+
+    /* ── NOTE BOX ── */
+    .note-box {
+      width: 100%;
+      background: #fff8f8;
+      border: 1px solid rgba(224,32,32,.22);
+      border-left: 3px solid var(--red);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      margin-top: 4px;
+      opacity: 0;
+      animation: up .45s .63s ease forwards;
+    }
+
+    .note-title {
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 5px;
+    }
+
+    .note-text {
+      font-size: .77rem; font-weight: 500;
+      color: var(--ink2); line-height: 1.55;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 44px;
+      font-size: .63rem; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--muted);
+      opacity: 0; text-align: center;
+      animation: up .5s .9s ease forwards;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- avatar -->
+  <div class="ava-wrap">
+    <img src="https://cdn.raicong.my.id/files/rmlaq7.jpg" alt="Saurus Store"/>
+  </div>
+
+  <h1>Saurus Store</h1>
+  <p class="tagline">Official Links</p>
+
+  <!-- saluran -->
+  <div class="sect"><span>Saluran WhatsApp</span></div>
+  <div class="group">
+
+    <a class="card blue" href="https://whatsapp.com/channel/0029VbBloUfFXUuTiSvrzs2e" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Saluran Utama Saurus</div>
+        <div class="card-sub">Info produk & update terbaru</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+    <a class="card blue" href="https://whatsapp.com/channel/0029VbAgDEq9Gv7VGtCwqY0O" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Saluran Testimoni Saurus</div>
+        <div class="card-sub">Bukti & review pelanggan</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+    <a class="card blue" href="https://whatsapp.com/channel/0029VbBolYz1yT2BlI5jmv3J" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Bagi-Bagi Script Free</div>
+        <div class="card-sub">Script gratis & tools by Saurus</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+  </div>
+
+  <!-- layanan -->
+  <div class="sect" style="margin-top:10px; animation-delay:.5s;"><span>Layanan & Produk</span></div>
+  <div class="group">
+
+    <a class="card red" href="https://apps.saurusofficial.biz.id" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Buy APK Premium</div>
+        <div class="card-sub">Beli aplikasi premium harga terjangkau</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+    <a class="card red" href="https://smm.saurusofficial.biz.id" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Suntik Sosmed</div>
+        <div class="card-sub">Followers, likes, views & more</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+    <a class="card red" href="https://payment.saurusofficial.biz.id" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">List Payment Saurus</div>
+        <div class="card-sub">Semua metode pembayaran tersedia</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+  </div>
+
+  <!-- note suntik sosmed -->
+  <div class="note-box">
+    <div class="note-title">⚠ Perhatian — Suntik Sosmed</div>
+    <div class="note-text">Jika sudah deposit dan beli namun gagal, silahkan chat owner dan tunjukan bukti transfer!</div>
+  </div>
+
+  <!-- kontak -->
+  <div class="sect" style="margin-top:18px; animation-delay:.6s;"><span>Kontak</span></div>
+  <div class="group">
+
+    <a class="card blue" href="https://chat.whatsapp.com/LjAkXBBvObr8Zh5ejrGY3L?mode=gi_t" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">Grup Bot WA — Liya AI MD</div>
+        <div class="card-sub">Grup bot whatsapp Free, bebas main atau gunqkan</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+    <a class="card blue" href="https://wa.me/62895393336779" target="_blank" rel="noopener">
+      <div class="card-bar"></div>
+      <div class="card-info">
+        <div class="card-label">WhatsApp Owner</div>
+        <div class="card-sub">Sewa bot, buy script, buy panel, dll</div>
+      </div>
+      <div class="card-arr">›</div>
+    </a>
+
+  </div>
+
+  <p class="footer">© 2025 Saurus Store · All Rights Reserved</p>
+
+</div>
+</body>
+</html>
